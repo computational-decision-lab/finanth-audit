@@ -53,7 +53,7 @@ Databento rows are not in this repository.
 ## Verify the Public Package
 
 ```bash
-git clone https://github.com/colin-wang-research/finanth-audit.git
+git clone https://github.com/computational-decision-lab/finanth-audit.git
 cd finanth-audit
 python -m venv .venv
 . .venv/bin/activate

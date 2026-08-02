@@ -3,6 +3,7 @@ PYTHON ?= .venv/bin/python
 
 public-check:
 	$(PYTHON) -m compileall -q .
+	$(PYTHON) -m unittest discover -s site_tests -p 'test_*.py' -v
 	$(PYTHON) -m pytest -q release_tests
 
 paper:

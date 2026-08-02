@@ -16,7 +16,7 @@ python -m http.server 4173
 ```
 
 Open `http://localhost:4173/`. The canonical deployment URL is
-`https://colin-wang-research.github.io/finanth-audit/`.
+`https://computational-decision-lab.github.io/finanth-audit/`.
 
 ## Public Boundary
 
