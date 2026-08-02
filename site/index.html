@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A reviewer-first reading guide to the FinAuth-Audit KDD benchmark release.">
+    <title>FinAuth-Audit | Reviewer Reading Site</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <script defer src="assets/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to reading guide</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#overview" aria-label="FinAuth-Audit reviewer reading site">FinAuth-Audit</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="section-nav">Sections</button>
+        <nav id="section-nav" class="section-nav" aria-label="Reading guide sections">
+          <a href="#overview">Overview</a>
+          <a href="#findings">Findings</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#reproduce">Reproduce</a>
+          <a href="#boundary">Boundary</a>
+        </nav>
+        <a class="header-paper" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Read the paper</a>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section id="overview" class="intro section-band" aria-labelledby="overview-title">
+        <div class="intro-copy">
+          <p class="section-label">KDD 2027 Datasets and Benchmarks</p>
+          <h1 id="overview-title">When is a low authorization-risk number meaningful?</h1>
+          <p class="lede">FinAuth-Audit evaluates execution rules across weak financial priors. It does not rank trading models or make investment recommendations. This guide helps reviewers move between the paper, released evidence, and reproducibility material.</p>
+          <div class="action-row" aria-label="Primary paper resources">
+            <a class="button primary" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Open paper and supplement</a>
+            <a class="button quiet" href="https://github.com/colin-wang-research/finanth-audit/blob/main/REVIEWER_GUIDE.md" rel="noreferrer">Five-minute reviewer guide</a>
+          </div>
+        </div>
+        <aside class="reading-card" aria-label="Reading map">
+          <h2>Review in five minutes</h2>
+          <ol>
+            <li>Read the benchmark question and scope.</li>
+            <li>Inspect the validity gates and released evidence.</li>
+            <li>Check the frozen verification result.</li>
+            <li>Follow the public reproduction path.</li>
+          </ol>
+          <a href="#evidence">Jump to evidence</a>
+        </aside>
+      </section>
+
+      <section class="reader-tools" aria-label="Reading tools">
+        <label for="site-search">Search this guide</label>
+        <input id="site-search" type="search" placeholder="Search claims, evidence, or protocols" autocomplete="off">
+        <p id="search-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <noscript>
+        <p class="noscript-note">This guide remains fully readable without JavaScript. Search, active section highlighting, and figure enlargement are optional enhancements.</p>
+      </noscript>
+
+      <section id="findings" class="section-band reading-section" aria-labelledby="findings-title">
+        <div class="section-heading">
+          <p class="section-label">What the benchmark shows</p>
+          <h2 id="findings-title">Authorization is more than an outcome rate</h2>
+        </div>
+        <div class="finding-list">
+          <article data-searchable>
+            <h3>Validity before a headline</h3>
+            <p>The legacy <code>far</code> artifact field is presented as negative-utility authorization rate (NUAR), not as a procedural-illegality label. The benchmark asks whether its meaning survives coverage, provenance, severity, review-load, point-in-time, and evidence-sufficiency checks.</p>
+          </article>
+          <article data-searchable>
+            <h3>Low NUAR is not a deployment claim</h3>
+            <p>A low number can coexist with coverage collapse, authority laundering, missed opportunity, or impractical review burden. Structural and underpowered endpoints remain marked as exploratory or N/A rather than promoted as wins.</p>
+          </article>
+          <article data-searchable>
+            <h3>Source cleanliness has a lineage limit</h3>
+            <p>A clean current source role does not establish clean upstream lineage. The released provenance material is intended for inspecting that distinction directly.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="evidence" class="section-band reading-section evidence-section" aria-labelledby="evidence-title">
+        <div class="section-heading evidence-heading">
+          <p class="section-label">Evidence map</p>
+          <h2 id="evidence-title">Follow each question to public artifacts</h2>
+          <p>Every link below stays inside the reviewed public release. The source repository carries aggregate results and verification output, not sealed records or restricted inputs.</p>
+        </div>
+        <div class="evidence-grid">
+          <article data-searchable>
+            <p class="evidence-kind">Scope</p>
+            <h3>What does FinAuth-Audit evaluate?</h3>
+            <p>Benchmark framing, task boundary, data layers, and validity gates.</p>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/benchmark_card.md" rel="noreferrer">Read the benchmark card</a>
+          </article>
+          <article data-searchable>
+            <p class="evidence-kind">Metric</p>
+            <h3>How should the reported metric be read?</h3>
+            <p>Definitions, labels, and when an endpoint is unsuitable for comparative claims.</p>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/metric_protocol.md" rel="noreferrer">Read the metric protocol</a>
+          </article>
+          <article data-searchable>
+            <p class="evidence-kind">Frozen result</p>
+            <h3>What is the binding released check?</h3>
+            <p>The public 200-date actual-model aggregate and its verification record.</p>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/results/real_agent_v06/paper_test/rank_transfer_zero_shot.json" rel="noreferrer">Open aggregate result</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/results/verification/public/real-agent-v06_verification.md" rel="noreferrer">Open verification report</a>
+          </article>
+          <article data-searchable>
+            <p class="evidence-kind">Release</p>
+            <h3>Can the public package be checked independently?</h3>
+            <p>The release policy and clean-room verifier document the public-package contract.</p>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/release_policy.md" rel="noreferrer">Read release policy</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/release/verify_release.py" rel="noreferrer">Inspect verifier</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-band figure-section" aria-labelledby="figures-title">
+        <div class="section-heading">
+          <p class="section-label">Figures</p>
+          <h2 id="figures-title">Inspect the visual argument</h2>
+        </div>
+        <div class="figure-layout">
+          <figure>
+            <img src="assets/figures/benchmark-overview.png" alt="FinAuth-Audit benchmark overview showing weak priors, authorization rules, audit layers, and validity-aware evaluation.">
+            <figcaption>Figure 1. Benchmark overview.</figcaption>
+            <button type="button" class="figure-open" data-figure-open="assets/figures/benchmark-overview.png" data-figure-alt="FinAuth-Audit benchmark overview">Enlarge figure</button>
+          </figure>
+          <figure>
+            <img src="assets/figures/actual-model-validity.png" alt="Validity summary for the actual-model audit endpoints.">
+            <figcaption>Figure 5. Actual-model validity evidence.</figcaption>
+            <button type="button" class="figure-open" data-figure-open="assets/figures/actual-model-validity.png" data-figure-alt="Actual-model validity evidence">Enlarge figure</button>
+          </figure>
+        </div>
+        <p class="figure-note">The complete figure set and captions are in the <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">paper and supplement</a>.</p>
+      </section>
+
+      <section id="reproduce" class="section-band reading-section reproduce-section" aria-labelledby="reproduce-title">
+        <div class="section-heading">
+          <p class="section-label">Reproducibility</p>
+          <h2 id="reproduce-title">Rebuild the released public package</h2>
+        </div>
+        <div class="reproduce-layout">
+          <div data-searchable>
+            <p>The public package is versioned as <strong>v0.6.0</strong>. It compiles the checked-in, hash-verified tables and figures; sealed registries are deliberately outside the release boundary.</p>
+            <pre aria-label="Public package verification commands"><code>git clone https://github.com/colin-wang-research/finanth-audit.git
+cd finanth-audit
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install ".[test]"
+make public-check
+make release</code></pre>
+          </div>
+          <aside class="resource-list" aria-label="Reproduction resources">
+            <a href="https://github.com/colin-wang-research/finanth-audit" rel="noreferrer">Browse source repository</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/releases/tag/v0.6.0" rel="noreferrer">Open v0.6.0 release</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/reproducibility.md" rel="noreferrer">Read reproducibility protocol</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/CITATION.cff" rel="noreferrer">Open citation metadata</a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="boundary" class="section-band reading-section boundary-section" aria-labelledby="boundary-title">
+        <div class="section-heading">
+          <p class="section-label">Release boundary</p>
+          <h2 id="boundary-title">What this public site does and does not establish</h2>
+        </div>
+        <div class="boundary-copy" data-searchable>
+          <p>This site presents a benchmark and public artifact. It is not a trading strategy, an investment-advice system, an institutional approval record, a model leaderboard, or a deployment claim.</p>
+          <details>
+            <summary>Deliberately excluded from the public release</summary>
+            <p>Hidden proposal material, provider responses, row-level decisions, sealed records, restricted market-data rows, and internal review materials are not included. See the <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/ARTIFACT_CARD.md" rel="noreferrer">artifact card</a> for the complete public-release boundary.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>FinAuth-Audit v0.6.0 &middot; Static reviewer reading guide</p>
+      <div>
+        <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/LICENSE-CODE" rel="noreferrer">Code license</a>
+        <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/LICENSE-DATA" rel="noreferrer">Data license</a>
+        <a href="https://github.com/colin-wang-research/finanth-audit" rel="noreferrer">GitHub</a>
+      </div>
+    </footer>
+
+    <dialog id="figure-dialog" aria-labelledby="figure-dialog-title">
+      <div class="dialog-head">
+        <h2 id="figure-dialog-title">Figure preview</h2>
+        <button type="button" class="dialog-close" aria-label="Close figure preview">Close</button>
+      </div>
+      <img id="dialog-image" src="" alt="">
+    </dialog>
+  </body>
+</html>
