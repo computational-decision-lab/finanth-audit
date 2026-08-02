@@ -6,6 +6,9 @@ const sectionNav = document.querySelector("#section-nav");
 const dialog = document.querySelector("#figure-dialog");
 const dialogImage = document.querySelector("#dialog-image");
 const dialogClose = document.querySelector(".dialog-close");
+const readingDepthButtons = [...document.querySelectorAll("[data-reading-depth]")];
+const reviewerDetails = [...document.querySelectorAll('[data-depth="review"]')];
+let lastDialogTrigger = null;
 
 function filterReadableSections(query) {
   const normalizedQuery = query.trim().toLowerCase();
@@ -17,17 +20,36 @@ function filterReadableSections(query) {
     if (matched) matches += 1;
   });
 
-  searchStatus.textContent = normalizedQuery ? `${matches} matching reading blocks` : "";
+  if (searchStatus) {
+    searchStatus.textContent = normalizedQuery ? `${matches} matching reading blocks` : "";
+  }
 }
 
-function openFigureDialog(source, altText) {
+function setReadingDepth(depth) {
+  document.documentElement.dataset.readerDepth = depth;
+  readingDepthButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.readingDepth === depth));
+  });
+  reviewerDetails.forEach((detail) => {
+    detail.hidden = depth !== "review";
+  });
+}
+
+function openFigureDialog(trigger, source, altText) {
   if (!dialog || !dialogImage || typeof dialog.showModal !== "function") return;
+  lastDialogTrigger = trigger;
   dialogImage.src = source;
   dialogImage.alt = altText;
   dialog.showModal();
+  dialogClose?.focus();
 }
 
 searchInput?.addEventListener("input", () => filterReadableSections(searchInput.value));
+
+readingDepthButtons.forEach((button) => {
+  button.addEventListener("click", () => setReadingDepth(button.dataset.readingDepth));
+});
+setReadingDepth("guide");
 
 menuButton?.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -43,12 +65,16 @@ sectionNav?.querySelectorAll("a").forEach((link) => {
 });
 
 document.querySelectorAll("[data-figure-open]").forEach((button) => {
-  button.addEventListener("click", () => openFigureDialog(button.dataset.figureOpen, button.dataset.figureAlt));
+  button.addEventListener("click", () => openFigureDialog(button, button.dataset.figureOpen, button.dataset.figureAlt));
 });
 
 dialogClose?.addEventListener("click", () => dialog?.close());
 dialog?.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
+});
+dialog?.addEventListener("close", () => {
+  lastDialogTrigger?.focus();
+  lastDialogTrigger = null;
 });
 
 const sectionLinks = [...document.querySelectorAll(".section-nav a")];
@@ -61,8 +87,9 @@ if ("IntersectionObserver" in window) {
     const visible = entries.find((entry) => entry.isIntersecting);
     if (!visible) return;
     sectionLinks.forEach((link) => {
-      link.setAttribute("aria-current", String(link.getAttribute("href") === `#${visible.target.id}`));
+      const active = link.getAttribute("href") === `#${visible.target.id}`;
+      link.setAttribute("aria-current", String(active));
     });
-  }, { rootMargin: "-20% 0px -70% 0px", threshold: 0.01 });
+  }, { rootMargin: "-18% 0px -70% 0px", threshold: 0.01 });
   sectionTargets.forEach((section) => observer.observe(section));
 }

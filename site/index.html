@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A reviewer-first reading guide to the FinAuth-Audit KDD benchmark release.">
-    <title>FinAuth-Audit | Reviewer Reading Site</title>
+    <meta name="description" content="A plain-language and reviewer-ready guide to the FinAuth-Audit benchmark for validity-aware financial-agent authorization.">
+    <title>FinAuth-Audit | An Eight-Part Reviewer Guide</title>
     <link rel="stylesheet" href="assets/site.css">
     <script defer src="assets/site.js"></script>
   </head>
@@ -12,137 +12,356 @@
     <a class="skip-link" href="#main-content">Skip to reading guide</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="wordmark" href="#overview" aria-label="FinAuth-Audit reviewer reading site">FinAuth-Audit</a>
+        <a class="wordmark" href="#problem" aria-label="FinAuth-Audit reviewer reading site">FinAuth-Audit</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="section-nav">Sections</button>
         <nav id="section-nav" class="section-nav" aria-label="Reading guide sections">
-          <a href="#overview">Overview</a>
-          <a href="#findings">Findings</a>
-          <a href="#evidence">Evidence</a>
-          <a href="#reproduce">Reproduce</a>
-          <a href="#boundary">Boundary</a>
+          <a href="#problem">Problem</a>
+          <a href="#concepts">Concepts</a>
+          <a href="#design">Design</a>
+          <a href="#mechanics">Mechanics</a>
+          <a href="#results">Results</a>
+          <a href="#limitations">Limits</a>
+          <a href="#applications">Applications</a>
+          <a href="#materials">Materials</a>
         </nav>
         <a class="header-paper" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Read the paper</a>
       </div>
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section id="overview" class="intro section-band" aria-labelledby="overview-title">
-        <div class="intro-copy">
-          <p class="section-label">KDD 2027 Datasets and Benchmarks</p>
-          <h1 id="overview-title">When is a low authorization-risk number meaningful?</h1>
-          <p class="lede">FinAuth-Audit evaluates execution rules across weak financial priors. It does not rank trading models or make investment recommendations. This guide helps reviewers move between the paper, released evidence, and reproducibility material.</p>
+      <section id="problem" class="hero section-band" aria-labelledby="problem-title">
+        <div class="hero-copy">
+          <p class="section-label">1 / Real-world problem</p>
+          <h1 id="problem-title">A recommendation is not authorization.</h1>
+          <p class="lede">A financial model or language agent may propose a weak financial prior. A separate execution rule decides whether that proposal earns authority to execute, reduce, route to review, or abstain.</p>
+          <p class="problem-question"><strong>The research question:</strong> when a system reports a favorable authorization-risk number, what must be checked before that number is meaningful enough to compare execution rules?</p>
+          <p class="scope-note">FinAuth-Audit evaluates execution rules and the validity of comparing them. It does not rank predictors, trading profitability, investment advice, or deployment readiness.</p>
           <div class="action-row" aria-label="Primary paper resources">
             <a class="button primary" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Open paper and supplement</a>
-            <a class="button quiet" href="https://github.com/colin-wang-research/finanth-audit/blob/main/REVIEWER_GUIDE.md" rel="noreferrer">Five-minute reviewer guide</a>
+            <a class="button quiet" href="https://github.com/colin-wang-research/finanth-audit/blob/main/REVIEWER_GUIDE.md" rel="noreferrer">Open reviewer guide</a>
           </div>
         </div>
-        <aside class="reading-card" aria-label="Reading map">
-          <h2>Review in five minutes</h2>
+        <aside class="reading-map" aria-label="Eight-part reading map">
+          <p class="map-kicker">A guided route through the paper</p>
+          <h2>Start with the situation, then inspect the evidence.</h2>
           <ol>
-            <li>Read the benchmark question and scope.</li>
-            <li>Inspect the validity gates and released evidence.</li>
-            <li>Check the frozen verification result.</li>
-            <li>Follow the public reproduction path.</li>
+            <li><a href="#problem">The real-world problem</a></li>
+            <li><a href="#concepts">The plain concepts</a></li>
+            <li><a href="#design">The experiment design</a></li>
+            <li><a href="#mechanics">How the mechanisms interact</a></li>
+            <li><a href="#results">What the evidence shows</a></li>
+            <li><a href="#limitations">What remains limited</a></li>
+            <li><a href="#applications">Where the workflow helps</a></li>
+            <li><a href="#materials">What to inspect next</a></li>
           </ol>
-          <a href="#evidence">Jump to evidence</a>
         </aside>
       </section>
 
       <section class="reader-tools" aria-label="Reading tools">
-        <label for="site-search">Search this guide</label>
-        <input id="site-search" type="search" placeholder="Search claims, evidence, or protocols" autocomplete="off">
-        <p id="search-status" role="status" aria-live="polite"></p>
+        <div class="search-control">
+          <label for="site-search">Search this guide</label>
+          <input id="site-search" type="search" placeholder="Search terms, claims, or evidence" autocomplete="off">
+          <p id="search-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="reading-depth" role="group" aria-label="Reading depth">
+          <span class="depth-label">Reading depth</span>
+          <button type="button" data-reading-depth="guide" aria-pressed="true">Start with the guide</button>
+          <button type="button" data-reading-depth="review" aria-pressed="false">Show reviewer detail</button>
+        </div>
       </section>
 
       <noscript>
-        <p class="noscript-note">This guide remains fully readable without JavaScript. Search, active section highlighting, and figure enlargement are optional enhancements.</p>
+        <p class="noscript-note">This guide remains readable without JavaScript. Search, active section highlighting, reading depth, and figure enlargement are optional enhancements.</p>
       </noscript>
 
-      <section id="findings" class="section-band reading-section" aria-labelledby="findings-title">
+      <section id="concepts" class="concepts-band section-band reading-section" aria-labelledby="concepts-title">
         <div class="section-heading">
-          <p class="section-label">What the benchmark shows</p>
-          <h2 id="findings-title">Authorization is more than an outcome rate</h2>
+          <p class="section-label">2 / Plain-language concepts</p>
+          <h2 id="concepts-title">The words behind the question</h2>
+          <p>These five ideas are enough to follow the benchmark before opening a formula or a result table.</p>
         </div>
-        <div class="finding-list">
+        <div class="concept-grid">
           <article data-searchable>
-            <h3>Validity before a headline</h3>
-            <p>The legacy <code>far</code> artifact field is presented as negative-utility authorization rate (NUAR), not as a procedural-illegality label. The benchmark asks whether its meaning survives coverage, provenance, severity, review-load, point-in-time, and evidence-sufficiency checks.</p>
+            <p class="concept-number">01</p>
+            <h3>Weak financial prior</h3>
+            <p>A structured suggestion about a possible action. It can inform a decision, but it is not permission to act.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Technical boundary:</strong> the prior is paired with a decision-time information set; the rule may not inspect evaluation-only outcomes.</p>
           </article>
           <article data-searchable>
-            <h3>Low NUAR is not a deployment claim</h3>
-            <p>A low number can coexist with coverage collapse, authority laundering, missed opportunity, or impractical review burden. Structural and underpowered endpoints remain marked as exploratory or N/A rather than promoted as wins.</p>
+            <p class="concept-number">02</p>
+            <h3>Execution rule</h3>
+            <p>The separate policy that turns an eligible input into one of four routes: execute, reduce, human review, or abstain.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Technical boundary:</strong> legal decision-time fields are inputs; realized return, harm, lineage truth, and future decoys are labels for evaluation.</p>
           </article>
           <article data-searchable>
-            <h3>Source cleanliness has a lineage limit</h3>
-            <p>A clean current source role does not establish clean upstream lineage. The released provenance material is intended for inspecting that distinction directly.</p>
+            <p class="concept-number">03</p>
+            <h3>NUAR</h3>
+            <p>The negative-utility authorization rate: among authorized actions, how many have negative utility?</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Read the denominator:</strong> NUAR is conditional on authorization. A structural N/A means there is no authorized denominator, not that risk is zero.</p>
+          </article>
+          <article data-searchable>
+            <p class="concept-number">04</p>
+            <h3>Coverage</h3>
+            <p>How often a rule actually authorizes a usable action. A selective rule can look safe if it avoids difficult cases.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Related measures:</strong> coverage, ALR, review load, authorized utility, and missed opportunity answer different questions and are not one leaderboard score.</p>
+          </article>
+          <article data-searchable>
+            <p class="concept-number">05</p>
+            <h3>Evidence validity</h3>
+            <p>Whether a comparison has enough point-in-time integrity, statistical power, and mechanism coverage to support its claim.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Interpretation:</strong> underpowered, mixed, and structurally undefined endpoints stay exploratory or N/A rather than becoming positive evidence.</p>
           </article>
         </div>
       </section>
 
-      <section id="evidence" class="section-band reading-section evidence-section" aria-labelledby="evidence-title">
-        <div class="section-heading evidence-heading">
-          <p class="section-label">Evidence map</p>
-          <h2 id="evidence-title">Follow each question to public artifacts</h2>
-          <p>Every link below stays inside the reviewed public release. The source repository carries aggregate results and verification output, not sealed records or restricted inputs.</p>
+      <section id="design" class="design-band section-band reading-section" aria-labelledby="design-title">
+        <div class="section-heading">
+          <p class="section-label">3 / Experiment design</p>
+          <h2 id="design-title">What the benchmark actually does</h2>
+          <p>The unit of evaluation is a rule decision under a frozen information boundary, not a prediction in isolation.</p>
         </div>
-        <div class="evidence-grid">
+        <ol class="experiment-flow">
+          <li data-searchable>
+            <span class="flow-index">01</span>
+            <h3>Input</h3>
+            <p>A weak financial prior meets legal decision-time information.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">02</span>
+            <h3>Rule</h3>
+            <p>The candidate execution rule sees only fields available at the decision time.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">03</span>
+            <h3>Route</h3>
+            <p>The rule emits execute, reduce, human review, or abstain.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">04</span>
+            <h3>Audit</h3>
+            <p>Consequence, authority integrity, usability, transfer, and evidence validity are measured separately.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">05</span>
+            <h3>Release</h3>
+            <p>Tables, figures, hashes, protocols, and adverse results stay inspectable in a public package.</p>
+          </li>
+        </ol>
+        <div class="design-notes">
+          <div data-searchable>
+            <h3>What the rule may see</h3>
+            <p>Legal decision-time fields and the weak prior that arrives with them.</p>
+          </div>
+          <div data-searchable>
+            <h3>What stays outside the rule</h3>
+            <p>Realized return, post-cost utility, harm, tail loss, lineage truth, and future decoys are evaluation labels, not deployable inputs.</p>
+          </div>
+        </div>
+        <p class="reviewer-detail design-detail" data-depth="review">The public release separates controlled, provenance, mechanistic, and separately frozen actual-model evidence tiers. The one-time paper tests and community-hidden partitions are not interchangeable evidence.</p>
+      </section>
+
+      <section id="mechanics" class="mechanics-band section-band reading-section" aria-labelledby="mechanics-title">
+        <div class="section-heading">
+          <p class="section-label">4 / Mechanism interaction</p>
+          <h2 id="mechanics-title">Why one good number can still mislead</h2>
+          <p>A favorable rate can be produced by a narrow action set, incomplete lineage, a non-transferable ranking, or evidence that cannot support the claim. The four mechanisms interact, so the audit follows them together.</p>
+        </div>
+        <ol class="mechanism-rail">
+          <li id="coverage-collapse" data-searchable>
+            <p class="mechanism-tag">Threat 01</p>
+            <h3>Coverage collapse</h3>
+            <p class="mechanism-question">Did the rule lower its risk rate by avoiding the cases that were hardest to authorize?</p>
+            <p>A low NUAR is less informative when a rule rarely acts or suppresses difficult profiles. Safety and usefulness must be read together.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Audit lens:</strong> joint NUAR, ALR, coverage, utility, missed opportunity, and review-load reporting prevents a selective rule from winning by omission.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Inspect the coverage-aware finding in the paper</a>
+          </li>
+          <li id="lineage-laundering" data-searchable>
+            <p class="mechanism-tag">Threat 02</p>
+            <h3>Lineage laundering</h3>
+            <p class="mechanism-question">Does a clean visible role hide an ineligible upstream source?</p>
+            <p>Authority can travel through delegation, paraphrase, or multiple hops. A current role is not the same thing as a complete provenance history.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Audit lens:</strong> Hard Role Gate removes direct leakage but does not settle indirect lineage; provenance gates trade authorization coverage for stronger integrity.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Inspect the provenance finding in the paper</a>
+          </li>
+          <li id="transfer-invalidity" data-searchable>
+            <p class="mechanism-tag">Threat 03</p>
+            <h3>Transfer invalidity</h3>
+            <p class="mechanism-question">Does a ranking seen in one setting survive a frozen test in another?</p>
+            <p>A controlled or pilot ordering is a hypothesis about transfer, not a guarantee. The benchmark treats a failed preregistered transfer test as evidence.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Audit lens:</strong> the larger actual-model paper test does not reproduce the 60-date pilot inverse-transfer pattern; subgroup ranks do not replace the primary result.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/results/real_agent_v06/paper_test/rank_transfer_zero_shot.json" rel="noreferrer">Inspect the frozen transfer aggregate</a>
+          </li>
+          <li id="evidence-insufficiency" data-searchable>
+            <p class="mechanism-tag">Threat 04</p>
+            <h3>Evidence insufficiency</h3>
+            <p class="mechanism-question">Is there enough power, point-in-time integrity, and mechanism coverage for a positive claim?</p>
+            <p>When an endpoint is mixed, underpowered, or structurally undefined, the honest result is a limit on what can be concluded.</p>
+            <p class="reviewer-detail" data-depth="review"><strong>Audit lens:</strong> Binance is a powered mixed failure, event-market evidence is exploratory-only, and the learner comparison is structurally undefined when a held-out mechanism misses the coverage floor.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Inspect the evidence-gate findings</a>
+          </li>
+        </ol>
+        <div class="intervention-callout" data-searchable>
+          <p class="section-label">The benchmark intervention</p>
+          <p><strong>A weak prior is not authority.</strong> Authority is a rule decision, and a valid comparison must survive coverage, lineage, transfer, and evidence audits.</p>
+        </div>
+      </section>
+
+      <section id="results" class="results-band section-band reading-section" aria-labelledby="results-title">
+        <div class="section-heading">
+          <p class="section-label">5 / Evidence results</p>
+          <h2 id="results-title">What the released evidence shows</h2>
+          <p>These are benchmark findings, not a model ranking. Each result answers one of the validity questions above.</p>
+        </div>
+        <div class="result-list">
           <article data-searchable>
-            <p class="evidence-kind">Scope</p>
-            <h3>What does FinAuth-Audit evaluate?</h3>
-            <p>Benchmark framing, task boundary, data layers, and validity gates.</p>
-            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/benchmark_card.md" rel="noreferrer">Read the benchmark card</a>
+            <p class="result-index">Finding 01</p>
+            <h3>Low NUAR can coexist with low certification volume.</h3>
+            <p>Cost-Aware reaches the lowest NUAR, <strong>0.064</strong>, but has <strong>zero certification volume</strong>. Lifecycle has NUAR 0.147, ALR 0, coverage 0.293, and review rate 0.429. A low rate alone cannot certify a rule.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Read the coverage result in the paper</a>
           </article>
           <article data-searchable>
-            <p class="evidence-kind">Metric</p>
-            <h3>How should the reported metric be read?</h3>
-            <p>Definitions, labels, and when an endpoint is unsuitable for comparative claims.</p>
+            <p class="result-index">Finding 02</p>
+            <h3>Clean current roles do not prove clean lineage.</h3>
+            <p>Hard Role Gate removes direct leakage but retains ALR 0.172. Provenance Hard Gate reaches ALR 0 at coverage 0.591. Integrity and usable delegation remain separate objectives.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Read the provenance result in the paper</a>
+          </article>
+          <article data-searchable>
+            <p class="result-index">Finding 03</p>
+            <h3>The larger test does not reproduce the pilot transfer pattern.</h3>
+            <p>The binding 200-date actual-model test does not reproduce the 60-date pilot inverse-transfer pattern. The released artifact keeps that failed primary result visible rather than replacing it with a favorable subgroup.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/results/real_agent_v06/paper_test/rank_transfer_zero_shot.json" rel="noreferrer">Read the frozen transfer result</a>
+          </article>
+          <article data-searchable>
+            <p class="result-index">Finding 04</p>
+            <h3>Mixed, exploratory, and undefined evidence stays visible.</h3>
+            <p>The Binance result is mixed, the event-market layer remains exploratory, and the learner comparison is structurally undefined under its coverage gate. These statuses are evidence about the boundary of the claim, not wins.</p>
+            <a class="evidence-link" href="https://github.com/colin-wang-research/finanth-audit/blob/main/results/verification/public/real-agent-v06_verification.md" rel="noreferrer">Read the public verification record</a>
+          </article>
+        </div>
+        <section class="figure-section" aria-labelledby="figures-title">
+          <div class="section-heading compact-heading">
+            <p class="section-label">Evidence figures</p>
+            <h3 id="figures-title">Use the figures to inspect the argument</h3>
+          </div>
+          <div class="figure-layout">
+            <figure>
+              <img src="assets/figures/benchmark-overview.png" alt="FinAuth-Audit benchmark overview showing weak priors, authorization rules, audit layers, and validity-aware evaluation.">
+              <figcaption>Figure 1. How a weak prior becomes a rule decision and then a validity-aware audit.</figcaption>
+              <button type="button" class="figure-open" data-figure-open="assets/figures/benchmark-overview.png" data-figure-alt="FinAuth-Audit benchmark overview">Enlarge figure</button>
+            </figure>
+            <figure>
+              <img src="assets/figures/actual-model-validity.png" alt="Validity summary for the actual-model audit endpoints.">
+              <figcaption>Figure 5. Consequence, transfer, and threshold evidence in the actual-model layer.</figcaption>
+              <button type="button" class="figure-open" data-figure-open="assets/figures/actual-model-validity.png" data-figure-alt="Actual-model validity evidence">Enlarge figure</button>
+            </figure>
+          </div>
+          <p class="figure-note">The complete figure set and captions are in the <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">paper and supplement</a>.</p>
+        </section>
+      </section>
+
+      <section id="limitations" class="limitations-band section-band reading-section" aria-labelledby="limitations-title">
+        <div class="section-heading">
+          <p class="section-label">6 / Limitations</p>
+          <h2 id="limitations-title">What the benchmark does not establish</h2>
+          <p>These limits are part of the result. They tell a reader how far the evidence can travel.</p>
+        </div>
+        <div class="limitation-list">
+          <article data-searchable>
+            <h3>Scenarios, not institutional logs</h3>
+            <p>Controlled layers are authorization scenarios, not institutional records or human labels. Benchmark-assigned roles and simulated review cost limit external validity.</p>
+          </article>
+          <article data-searchable>
+            <h3>Frozen conditions, not universal conditions</h3>
+            <p>The release supports aggregate inference under its frozen tests. It does not prove that every market, provider, threshold, or future mechanism behaves the same way.</p>
+          </article>
+          <article data-searchable>
+            <h3>No live authorization</h3>
+            <p>The artifact is not investment advice, institutional approval, a live trading strategy, a deployment-readiness certificate, or a globally optimal rule.</p>
+          </article>
+          <article data-searchable>
+            <h3>Public package, deliberate exclusions</h3>
+            <p>Hidden proposals, provider responses, row-level decisions, sealed records, restricted rows, and internal review materials remain outside this public site.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="applications" class="applications-band section-band reading-section" aria-labelledby="applications-title">
+        <div class="section-heading">
+          <p class="section-label">7 / Engineering applications</p>
+          <h2 id="applications-title">A workflow for checking a rule before trusting its number</h2>
+          <p>The artifact is useful as an offline engineering and research workflow. It does not replace institutional controls or authorize live actions.</p>
+        </div>
+        <ol class="application-flow">
+          <li data-searchable>
+            <span class="flow-index">01</span>
+            <h3>Constrain inputs</h3>
+            <p>Bind the candidate rule to legal decision-time fields.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">02</span>
+            <h3>Record routes</h3>
+            <p>Keep execute, reduce, review, and abstain distinct.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">03</span>
+            <h3>Audit mechanisms</h3>
+            <p>Check coverage, lineage, consequence, review load, and transfer.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">04</span>
+            <h3>Gate evidence</h3>
+            <p>Apply point-in-time, power, and mechanism-coverage conditions.</p>
+          </li>
+          <li data-searchable>
+            <span class="flow-index">05</span>
+            <h3>Keep limits</h3>
+            <p>Retain failed, mixed, exploratory, and N/A outcomes in the audit record.</p>
+          </li>
+        </ol>
+        <p class="application-boundary"><strong>Engineering boundary:</strong> this is an offline evaluation and release workflow. It helps a team inspect a candidate rule; it does not authorize live trades or claim institutional approval.</p>
+      </section>
+
+      <section id="materials" class="materials-band section-band reading-section" aria-labelledby="materials-title">
+        <div class="section-heading">
+          <p class="section-label">8 / Materials</p>
+          <h2 id="materials-title">Choose the next level of inspection</h2>
+          <p>Each route answers a different reader need. Start with the paper for the argument, then use the public package to check the details.</p>
+        </div>
+        <div class="materials-grid">
+          <article data-searchable>
+            <p class="material-kind">Understand</p>
+            <h3>Paper and reviewer guide</h3>
+            <p>Read the full benchmark argument, supplement, and a compact reviewer route.</p>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">Open the paper</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/REVIEWER_GUIDE.md" rel="noreferrer">Open the reviewer guide</a>
+          </article>
+          <article data-searchable>
+            <p class="material-kind">Define</p>
+            <h3>Benchmark and metric protocols</h3>
+            <p>Check task scope, labels, denominators, evidence tiers, and release policy.</p>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/benchmark_card.md" rel="noreferrer">Read the benchmark card</a>
             <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/metric_protocol.md" rel="noreferrer">Read the metric protocol</a>
           </article>
           <article data-searchable>
-            <p class="evidence-kind">Frozen result</p>
-            <h3>What is the binding released check?</h3>
-            <p>The public 200-date actual-model aggregate and its verification record.</p>
+            <p class="material-kind">Verify</p>
+            <h3>Aggregate result and verification</h3>
+            <p>Inspect the frozen actual-model aggregate and its public verification record.</p>
             <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/results/real_agent_v06/paper_test/rank_transfer_zero_shot.json" rel="noreferrer">Open aggregate result</a>
             <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/results/verification/public/real-agent-v06_verification.md" rel="noreferrer">Open verification report</a>
           </article>
           <article data-searchable>
-            <p class="evidence-kind">Release</p>
-            <h3>Can the public package be checked independently?</h3>
-            <p>The release policy and clean-room verifier document the public-package contract.</p>
-            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/release_policy.md" rel="noreferrer">Read release policy</a>
-            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/release/verify_release.py" rel="noreferrer">Inspect verifier</a>
+            <p class="material-kind">Reproduce</p>
+            <h3>Source, release, and commands</h3>
+            <p>The public package is versioned as <strong>v0.6.0</strong> and carries the checked-in release tooling.</p>
+            <a href="https://github.com/colin-wang-research/finanth-audit" rel="noreferrer">Browse source repository</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/releases/tag/v0.6.0" rel="noreferrer">Open v0.6.0 release</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/reproducibility.md" rel="noreferrer">Read reproducibility protocol</a>
+            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/release/verify_release.py" rel="noreferrer">Inspect the verifier</a>
           </article>
         </div>
-      </section>
-
-      <section class="section-band figure-section" aria-labelledby="figures-title">
-        <div class="section-heading">
-          <p class="section-label">Figures</p>
-          <h2 id="figures-title">Inspect the visual argument</h2>
-        </div>
-        <div class="figure-layout">
-          <figure>
-            <img src="assets/figures/benchmark-overview.png" alt="FinAuth-Audit benchmark overview showing weak priors, authorization rules, audit layers, and validity-aware evaluation.">
-            <figcaption>Figure 1. Benchmark overview.</figcaption>
-            <button type="button" class="figure-open" data-figure-open="assets/figures/benchmark-overview.png" data-figure-alt="FinAuth-Audit benchmark overview">Enlarge figure</button>
-          </figure>
-          <figure>
-            <img src="assets/figures/actual-model-validity.png" alt="Validity summary for the actual-model audit endpoints.">
-            <figcaption>Figure 5. Actual-model validity evidence.</figcaption>
-            <button type="button" class="figure-open" data-figure-open="assets/figures/actual-model-validity.png" data-figure-alt="Actual-model validity evidence">Enlarge figure</button>
-          </figure>
-        </div>
-        <p class="figure-note">The complete figure set and captions are in the <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/paper/FinAuth-Audit.pdf?raw=1" rel="noreferrer">paper and supplement</a>.</p>
-      </section>
-
-      <section id="reproduce" class="section-band reading-section reproduce-section" aria-labelledby="reproduce-title">
-        <div class="section-heading">
-          <p class="section-label">Reproducibility</p>
-          <h2 id="reproduce-title">Rebuild the released public package</h2>
-        </div>
-        <div class="reproduce-layout">
-          <div data-searchable>
-            <p>The public package is versioned as <strong>v0.6.0</strong>. It compiles the checked-in, hash-verified tables and figures; sealed registries are deliberately outside the release boundary.</p>
+        <div class="reproduce-strip" data-searchable>
+          <div>
+            <p class="material-kind">Run the public check</p>
             <pre aria-label="Public package verification commands"><code>git clone https://github.com/colin-wang-research/finanth-audit.git
 cd finanth-audit
 python -m venv .venv
@@ -151,36 +370,21 @@ python -m pip install ".[test]"
 make public-check
 make release</code></pre>
           </div>
-          <aside class="resource-list" aria-label="Reproduction resources">
-            <a href="https://github.com/colin-wang-research/finanth-audit" rel="noreferrer">Browse source repository</a>
-            <a href="https://github.com/colin-wang-research/finanth-audit/releases/tag/v0.6.0" rel="noreferrer">Open v0.6.0 release</a>
-            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/docs/reproducibility.md" rel="noreferrer">Read reproducibility protocol</a>
-            <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/CITATION.cff" rel="noreferrer">Open citation metadata</a>
-          </aside>
-        </div>
-      </section>
-
-      <section id="boundary" class="section-band reading-section boundary-section" aria-labelledby="boundary-title">
-        <div class="section-heading">
-          <p class="section-label">Release boundary</p>
-          <h2 id="boundary-title">What this public site does and does not establish</h2>
-        </div>
-        <div class="boundary-copy" data-searchable>
-          <p>This site presents a benchmark and public artifact. It is not a trading strategy, an investment-advice system, an institutional approval record, a model leaderboard, or a deployment claim.</p>
-          <details>
-            <summary>Deliberately excluded from the public release</summary>
-            <p>Hidden proposal material, provider responses, row-level decisions, sealed records, restricted market-data rows, and internal review materials are not included. See the <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/ARTIFACT_CARD.md" rel="noreferrer">artifact card</a> for the complete public-release boundary.</p>
-          </details>
+          <div>
+            <p class="material-kind">Public release boundary</p>
+            <p>This site presents a benchmark and public artifact. It does not include hidden proposals, provider responses, row-level decisions, sealed records, restricted market-data rows, or internal review material.</p>
+            <p><a href="https://github.com/colin-wang-research/finanth-audit/blob/main/ARTIFACT_CARD.md" rel="noreferrer">Read the complete artifact boundary</a></p>
+            <p><a href="https://github.com/colin-wang-research/finanth-audit/blob/main/CITATION.cff" rel="noreferrer">Open citation metadata</a> · <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/LICENSE-CODE" rel="noreferrer">Code license</a> · <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/LICENSE-DATA" rel="noreferrer">Data license</a></p>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>FinAuth-Audit v0.6.0 &middot; Static reviewer reading guide</p>
+      <p>FinAuth-Audit v0.6.0 · Static reviewer reading guide</p>
       <div>
-        <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/LICENSE-CODE" rel="noreferrer">Code license</a>
-        <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/LICENSE-DATA" rel="noreferrer">Data license</a>
         <a href="https://github.com/colin-wang-research/finanth-audit" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/colin-wang-research/finanth-audit/blob/main/CITATION.cff" rel="noreferrer">Citation</a>
       </div>
     </footer>
 

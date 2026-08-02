@@ -4,6 +4,10 @@ This directory is the static, English reviewer-reading surface for the public
 FinAuth-Audit release. It is dependency-free and is deployed by
 `.github/workflows/pages.yml`.
 
+The page follows one reader-first route: real-world problem, plain-language
+concepts, experiment design, mechanism interaction, evidence results,
+limitations, engineering applications, and materials.
+
 ## Preview Locally
 
 ```bash
