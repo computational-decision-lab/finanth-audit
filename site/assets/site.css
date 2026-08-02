@@ -500,6 +500,94 @@ figcaption { margin-top: 0.65rem; font-weight: 700; }
   border-top: 1px solid #6b9185;
 }
 
+.case-study-section,
+.application-outlook {
+  margin-top: 3.7rem;
+  padding-top: 2rem;
+  border-top: 1px solid #6b9185;
+  scroll-margin-top: 5.3rem;
+}
+
+.case-study-heading { max-width: 73ch; }
+.case-study-heading h3 { max-width: 33ch; color: #fff; font-size: 1.78rem; }
+.case-study-heading > p:last-child { max-width: 70ch; color: #d4e4de; }
+
+.case-boundary,
+.outlook-boundary {
+  max-width: 75ch;
+  margin-top: 1.4rem;
+  color: #e4f0eb;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.35rem;
+  background: #6b9185;
+  border: 1px solid #6b9185;
+}
+
+.case-study {
+  min-width: 0;
+  padding: 1.35rem;
+  color: var(--ink);
+  background: #f3f8f5;
+}
+
+.case-study h4,
+.outlook-path h4 {
+  margin: 0.25rem 0 0.7rem;
+  font-family: var(--serif);
+  line-height: 1.12;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.case-study h4 { max-width: 28ch; color: var(--evergreen-deep); font-size: 1.38rem; }
+.case-study > p { max-width: 62ch; }
+
+.case-kicker {
+  margin-bottom: 0.45rem;
+  color: var(--blue-dark);
+  font-size: 0.78rem;
+  font-weight: 780;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.case-read {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #b9ccc4;
+}
+
+.case-read p { margin: 0; }
+.case-source { display: inline-block; margin-top: 1rem; color: var(--blue-dark); font-weight: 780; }
+
+.outlook-path {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #6b9185;
+}
+
+.outlook-path li {
+  min-width: 0;
+  padding: 1.15rem 0 1.35rem;
+  border-bottom: 1px solid #6b9185;
+}
+
+.outlook-path h4 { max-width: 26ch; color: #fff; font-size: 1.3rem; }
+.outlook-path p { max-width: 54ch; margin-bottom: 0; color: #cfe1da; }
+.outlook-path .flow-index { display: inline-block; margin-bottom: 0.2rem; }
+.outlook-boundary { padding-top: 1rem; border-top: 1px solid #6b9185; }
+
 .materials-band { background: var(--paper); }
 
 .materials-grid {
@@ -609,6 +697,7 @@ dialog::backdrop { background: rgb(11 28 23 / 76%); }
   .experiment-flow, .application-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .experiment-flow li:nth-child(4), .application-flow li:nth-child(4) { border-left: 1px solid #a4bbc9; }
   .experiment-flow li:nth-child(4), .experiment-flow li:nth-child(5), .application-flow li:nth-child(4), .application-flow li:nth-child(5) { border-top: 1px solid #a4bbc9; }
+  .case-study-grid, .outlook-path { grid-template-columns: 1fr; }
   .result-list, .limitation-list { grid-template-columns: 1fr; }
   .reproduce-strip { grid-template-columns: 1fr; }
 }
@@ -631,6 +720,9 @@ dialog::backdrop { background: rgb(11 28 23 / 76%); }
   .experiment-flow, .application-flow { grid-template-columns: 1fr; }
   .experiment-flow li, .application-flow li,
   .experiment-flow li:nth-child(4), .application-flow li:nth-child(4) { min-height: auto; border-top: 1px solid #a4bbc9; border-left: 1px solid #a4bbc9; }
+  .case-study-section, .application-outlook { margin-top: 3rem; padding-top: 1.5rem; }
+  .case-study { padding: 1.1rem; }
+  .case-study-heading h3 { font-size: 1.5rem; }
   .mechanism-rail { padding-left: 1rem; }
   .mechanism-rail > li { padding-left: 1rem; }
   .mechanism-rail > li::before { left: -2.05rem; }

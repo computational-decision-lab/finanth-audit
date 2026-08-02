@@ -330,6 +330,88 @@
           </li>
         </ol>
         <p class="application-boundary"><strong>Engineering boundary:</strong> this is an offline evaluation and release workflow. It helps a team inspect a candidate rule; it does not authorize live trades or claim institutional approval.</p>
+
+        <section id="case-studies" class="case-study-section" aria-labelledby="case-studies-title">
+          <div class="case-study-heading">
+            <p class="section-label">Public context</p>
+            <h3 id="case-studies-title">Real public episodes, read as audit questions</h3>
+            <p>These records make the underlying governance problem concrete: a rule, control, or public explanation can fail when its inputs, implementation, or oversight changes.</p>
+          </div>
+          <p class="case-boundary">These public records are not FinAuth-Audit data points. They motivate audit questions only; the benchmark does not reconstruct, adjudicate, or claim to prevent these episodes.</p>
+          <div class="case-study-grid">
+            <article class="case-study" data-searchable>
+              <p class="case-kicker">Knight Capital / 2012</p>
+              <h4>A system change can outrun the control meant to contain it.</h4>
+              <p>According to the SEC's 2013 enforcement record, Knight Capital lacked adequate market-access safeguards and adequate code-deployment, testing, and review procedures in connection with its August 2012 trading incident.</p>
+              <div class="case-read">
+                <p><strong>Audit question:</strong> Does a rule still behave as intended after a version, input, or routing change?</p>
+                <p><strong>FinAuth-Audit lens:</strong> Freeze decision-time fields, make routes explicit, and retain coverage and evidence checks when a candidate rule changes.</p>
+              </div>
+              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="noreferrer">Read the SEC record on Knight Capital</a>
+            </article>
+            <article class="case-study" data-searchable>
+              <p class="case-kicker">TradeZero / 2021 market volatility</p>
+              <h4>A changing constraint needs a recorded route and explanation.</h4>
+              <p>According to the SEC's 2022 enforcement record, a clearing broker instructed TradeZero not to allow customer purchases of three meme stocks on January 28, 2021; TradeZero halted purchases for about ten minutes, then made misleading public statements about the restriction.</p>
+              <div class="case-read">
+                <p><strong>Audit question:</strong> When a decision-time constraint changes, is the route and its explanation recorded?</p>
+                <p><strong>FinAuth-Audit lens:</strong> Keep execute, reduce, review, and abstain distinct, with point-in-time conditions and provenance visible for later inspection.</p>
+              </div>
+              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-88" rel="noreferrer">Read the SEC record on TradeZero</a>
+            </article>
+            <article class="case-study" data-searchable>
+              <p class="case-kicker">Wahed Invest / automated advice</p>
+              <h4>A represented process needs an evidence trail over time.</h4>
+              <p>According to the SEC's 2022 enforcement record, Wahed Invest promised periodic account rebalancing but did not do so, and had not adopted and implemented written policies for ongoing Shariah-compliance assurance.</p>
+              <div class="case-read">
+                <p><strong>Audit question:</strong> Does an automated process remain aligned with its represented policy as conditions and product paths change?</p>
+                <p><strong>FinAuth-Audit lens:</strong> Check source and process integrity over a frozen protocol; this is not a legal, fiduciary, or religious-compliance finding.</p>
+              </div>
+              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-24" rel="noreferrer">Read the SEC record on Wahed Invest</a>
+            </article>
+            <article class="case-study" data-searchable>
+              <p class="case-kicker">Identity-theft programs / evolving risk</p>
+              <h4>Policy controls must keep pace with the risks they describe.</h4>
+              <p>According to separate SEC enforcement records, the identity-theft prevention programs of JPMorgan, UBS, and TradeStation lacked reasonable procedures to identify relevant red flags, respond appropriately, and update programs as customer risks changed.</p>
+              <div class="case-read">
+                <p><strong>Audit question:</strong> Does a rule have an evidence and update trail as new risks appear?</p>
+                <p><strong>FinAuth-Audit lens:</strong> Preserve failure, review, abstain, and source-lineage records across revisions; the benchmark does not perform identity verification.</p>
+              </div>
+              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-131" rel="noreferrer">Read the SEC records on identity-theft programs</a>
+            </article>
+          </div>
+        </section>
+
+        <section id="application-outlook" class="application-outlook" aria-labelledby="application-outlook-title">
+          <div class="case-study-heading">
+            <p class="section-label">Application outlook</p>
+            <h3 id="application-outlook-title">From case reading to an adoption path</h3>
+            <p>The practical question is not whether one static rule wins. It is how a team makes authorization choices inspectable before a system has live authority.</p>
+          </div>
+          <ol class="outlook-path">
+            <li data-searchable>
+              <span class="flow-index">01</span>
+              <h4>Pre-deployment rule review</h4>
+              <p>Exercise a candidate rule against legal decision-time fields, then compare coverage, consequences, lineage, review load, and evidence gates before any live authority is considered.</p>
+            </li>
+            <li data-searchable>
+              <span class="flow-index">02</span>
+              <h4>Change-control drills</h4>
+              <p>Rerun frozen scenarios after a rule, threshold, data source, or code change, retaining the failed, review, and abstain routes alongside the favorable ones.</p>
+            </li>
+            <li data-searchable>
+              <span class="flow-index">03</span>
+              <h4>Human-review capacity design</h4>
+              <p>Use the coverage and review-load frontier to ask whether escalation is plausible under a stated process, rather than treating review as a cost-free fallback.</p>
+            </li>
+            <li data-searchable>
+              <span class="flow-index">04</span>
+              <h4>Evidence handoff</h4>
+              <p>Package manifests, hashes, routes, validity gates, and adverse outcomes so another team can inspect what a comparison supports and where it stops.</p>
+            </li>
+          </ol>
+          <p class="outlook-boundary">The path ends before deployment: FinAuth-Audit can inform an offline test plan, but it cannot certify a control, approve a trade, establish compliance, or validate a historical episode.</p>
+        </section>
       </section>
 
       <section id="materials" class="materials-band section-band reading-section" aria-labelledby="materials-title">
