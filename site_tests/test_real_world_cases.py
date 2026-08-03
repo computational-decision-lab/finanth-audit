@@ -27,6 +27,26 @@ class RealWorldCasesTests(unittest.TestCase):
         ):
             self.assertIn(token, self.html)
 
+    def test_quantitative_execution_cases_are_grouped_sourced_and_bounded(self) -> None:
+        for token in (
+            'id="quantitative-execution-cases-title"',
+            'id="related-governance-cases-title"',
+            "Quantitative and high-frequency execution",
+            "Related automated-system governance",
+            "Latour Trading",
+            "Athena Capital Research",
+            "Tower Research Capital",
+            "https://www.sec.gov/newsroom/press-releases/2015-221",
+            "https://www.sec.gov/newsroom/press-releases/2014-229",
+            "https://www.cftc.gov/PressRoom/PressReleases/8074-19",
+            "does not determine legal liability",
+            "does not conduct market-surveillance or manipulation determinations.",
+            "is not a spoofing detector or legal conclusion.",
+        ):
+            self.assertIn(token, self.html)
+        self.assertEqual(self.html.count('<section class="case-stream"'), 2)
+        self.assertEqual(self.html.count('<article class="case-study"'), 7)
+
     def test_adoption_path_stays_offline_and_responsive(self) -> None:
         for token in (
             'id="application-outlook"',
@@ -49,11 +69,19 @@ class RealWorldCasesTests(unittest.TestCase):
 
     def test_case_content_uses_nested_headings_and_descriptive_source_links(self) -> None:
         for token in (
-            "<h4>A system change can outrun the control meant to contain it.</h4>",
-            "<h4>A changing constraint needs a recorded route and explanation.</h4>",
-            "<h4>A represented process needs an evidence trail over time.</h4>",
-            "<h4>Policy controls must keep pace with the risks they describe.</h4>",
+            '<h4 id="quantitative-execution-cases-title">Quantitative and high-frequency execution</h4>',
+            '<h4 id="related-governance-cases-title">Related automated-system governance</h4>',
+            "<h5>A system change can outrun the control meant to contain it.</h5>",
+            "<h5>A shared code path needs a traceable control boundary.</h5>",
+            "<h5>An automated objective needs constraints that can be inspected.</h5>",
+            "<h5>An order trail must keep intent, cancellation, and review distinct.</h5>",
+            "<h5>A changing constraint needs a recorded route and explanation.</h5>",
+            "<h5>A represented process needs an evidence trail over time.</h5>",
+            "<h5>Policy controls must keep pace with the risks they describe.</h5>",
             "Read the SEC record on Knight Capital",
+            "Read the SEC record on Latour Trading",
+            "Read the SEC record on Athena Capital Research",
+            "Read the CFTC record on Tower Research Capital",
             "Read the SEC record on TradeZero",
             "Read the SEC record on Wahed Invest",
             "Read the SEC records on identity-theft programs",
@@ -63,10 +91,14 @@ class RealWorldCasesTests(unittest.TestCase):
     def test_case_attribution_matches_the_linked_evidence_type(self) -> None:
         for token in (
             "According to the SEC's 2013 enforcement record",
+            "According to the SEC's 2015 enforcement record",
+            "According to the SEC's 2014 enforcement record",
             "According to the SEC's 2022 enforcement record",
             "According to separate SEC enforcement records",
+            "According to the CFTC's 2019 order",
         ):
             self.assertIn(token, self.html)
+        self.assertNotIn("settlement record", self.html)
 
 
 if __name__ == "__main__":

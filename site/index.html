@@ -337,49 +337,91 @@
             <h3 id="case-studies-title">Real public episodes, read as audit questions</h3>
             <p>These records make the underlying governance problem concrete: a rule, control, or public explanation can fail when its inputs, implementation, or oversight changes.</p>
           </div>
-          <p class="case-boundary">These public records are not FinAuth-Audit data points. They motivate audit questions only; the benchmark does not reconstruct, adjudicate, or claim to prevent these episodes.</p>
-          <div class="case-study-grid">
-            <article class="case-study" data-searchable>
-              <p class="case-kicker">Knight Capital / 2012</p>
-              <h4>A system change can outrun the control meant to contain it.</h4>
-              <p>According to the SEC's 2013 enforcement record, Knight Capital lacked adequate market-access safeguards and adequate code-deployment, testing, and review procedures in connection with its August 2012 trading incident.</p>
-              <div class="case-read">
-                <p><strong>Audit question:</strong> Does a rule still behave as intended after a version, input, or routing change?</p>
-                <p><strong>FinAuth-Audit lens:</strong> Freeze decision-time fields, make routes explicit, and retain coverage and evidence checks when a candidate rule changes.</p>
-              </div>
-              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="noreferrer">Read the SEC record on Knight Capital</a>
-            </article>
-            <article class="case-study" data-searchable>
-              <p class="case-kicker">TradeZero / 2021 market volatility</p>
-              <h4>A changing constraint needs a recorded route and explanation.</h4>
-              <p>According to the SEC's 2022 enforcement record, a clearing broker instructed TradeZero not to allow customer purchases of three meme stocks on January 28, 2021; TradeZero halted purchases for about ten minutes, then made misleading public statements about the restriction.</p>
-              <div class="case-read">
-                <p><strong>Audit question:</strong> When a decision-time constraint changes, is the route and its explanation recorded?</p>
-                <p><strong>FinAuth-Audit lens:</strong> Keep execute, reduce, review, and abstain distinct, with point-in-time conditions and provenance visible for later inspection.</p>
-              </div>
-              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-88" rel="noreferrer">Read the SEC record on TradeZero</a>
-            </article>
-            <article class="case-study" data-searchable>
-              <p class="case-kicker">Wahed Invest / automated advice</p>
-              <h4>A represented process needs an evidence trail over time.</h4>
-              <p>According to the SEC's 2022 enforcement record, Wahed Invest promised periodic account rebalancing but did not do so, and had not adopted and implemented written policies for ongoing Shariah-compliance assurance.</p>
-              <div class="case-read">
-                <p><strong>Audit question:</strong> Does an automated process remain aligned with its represented policy as conditions and product paths change?</p>
-                <p><strong>FinAuth-Audit lens:</strong> Check source and process integrity over a frozen protocol; this is not a legal, fiduciary, or religious-compliance finding.</p>
-              </div>
-              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-24" rel="noreferrer">Read the SEC record on Wahed Invest</a>
-            </article>
-            <article class="case-study" data-searchable>
-              <p class="case-kicker">Identity-theft programs / evolving risk</p>
-              <h4>Policy controls must keep pace with the risks they describe.</h4>
-              <p>According to separate SEC enforcement records, the identity-theft prevention programs of JPMorgan, UBS, and TradeStation lacked reasonable procedures to identify relevant red flags, respond appropriately, and update programs as customer risks changed.</p>
-              <div class="case-read">
-                <p><strong>Audit question:</strong> Does a rule have an evidence and update trail as new risks appear?</p>
-                <p><strong>FinAuth-Audit lens:</strong> Preserve failure, review, abstain, and source-lineage records across revisions; the benchmark does not perform identity verification.</p>
-              </div>
-              <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-131" rel="noreferrer">Read the SEC records on identity-theft programs</a>
-            </article>
-          </div>
+          <p class="case-boundary">These public records are not FinAuth-Audit data points. They motivate audit questions only; the benchmark does not reconstruct, adjudicate, or claim to prevent these episodes. It does not determine legal liability or claim to detect or prevent market-access, market-integrity, or governance failures.</p>
+
+          <section class="case-stream" aria-labelledby="quantitative-execution-cases-title">
+            <h4 id="quantitative-execution-cases-title">Quantitative and high-frequency execution</h4>
+            <p class="case-stream-intro">These episodes make code deployment, execution objectives, and cancellation trails concrete before the discussion broadens to other automated controls.</p>
+            <div class="case-study-grid">
+              <article class="case-study" data-searchable>
+                <p class="case-kicker">Knight Capital / 2012</p>
+                <h5>A system change can outrun the control meant to contain it.</h5>
+                <p>According to the SEC's 2013 enforcement record, Knight Capital lacked adequate market-access safeguards and adequate code-deployment, testing, and review procedures in connection with its August 2012 trading incident.</p>
+                <div class="case-read">
+                  <p><strong>Audit question:</strong> Does a rule still behave as intended after a version, input, or routing change?</p>
+                  <p><strong>FinAuth-Audit lens:</strong> Freeze decision-time fields, make routes explicit, and retain coverage and evidence checks when a candidate rule changes.</p>
+                </div>
+                <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2013-222" rel="noreferrer">Read the SEC record on Knight Capital</a>
+              </article>
+              <article class="case-study" data-searchable>
+                <p class="case-kicker">Latour Trading / shared infrastructure</p>
+                <h5>A shared code path needs a traceable control boundary.</h5>
+                <p>According to the SEC's 2015 enforcement record, high-frequency proprietary trading firm Latour Trading shared parts of its electronic trading infrastructure with its parent. The SEC described a coding change that led to millions of non-compliant orders and said Latour lacked direct and exclusive control over relevant risk controls.</p>
+                <div class="case-read">
+                  <p><strong>Audit question:</strong> When a shared code path changes, do the intended control, its approval context, and post-trade evidence remain traceable?</p>
+                  <p><strong>FinAuth-Audit lens:</strong> Freeze input and change context, make control ownership explicit, and retain an auditable outcome path. The benchmark is not a market-access compliance finding.</p>
+                </div>
+                <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2015-221" rel="noreferrer">Read the SEC record on Latour Trading</a>
+              </article>
+              <article class="case-study" data-searchable>
+                <p class="case-kicker">Athena Capital Research / end-of-day algorithm</p>
+                <h5>An automated objective needs constraints that can be inspected.</h5>
+                <p>According to the SEC's 2014 enforcement record, high-frequency firm Athena Capital Research used an algorithm in rapid end-of-day trading that the SEC found affected closing prices of thousands of NASDAQ-listed stocks.</p>
+                <div class="case-read">
+                  <p><strong>Audit question:</strong> Can an automated objective be checked against constraints on the order pattern it produces, especially at a market boundary such as the close?</p>
+                  <p><strong>FinAuth-Audit lens:</strong> Treat objective, decision-time input, route, and observed order pattern as separate audit objects. FinAuth-Audit does not conduct market-surveillance or manipulation determinations.</p>
+                </div>
+                <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2014-229" rel="noreferrer">Read the SEC record on Athena Capital Research</a>
+              </article>
+              <article class="case-study" data-searchable>
+                <p class="case-kicker">Tower Research Capital / equity-index futures</p>
+                <h5>An order trail must keep intent, cancellation, and review distinct.</h5>
+                <p>According to the CFTC's 2019 order, proprietary trading firm Tower Research Capital settled charges arising from a manipulative and deceptive scheme and thousands of spoofing occasions in equity-index futures.</p>
+                <div class="case-read">
+                  <p><strong>Audit question:</strong> Does an execution policy preserve a verifiable order, cancellation, and review trail rather than treating every submitted order as a neutral signal?</p>
+                  <p><strong>FinAuth-Audit lens:</strong> Record route, cancellation context, review, and failure states separately. FinAuth-Audit is not a spoofing detector or legal conclusion.</p>
+                </div>
+                <a class="case-source" href="https://www.cftc.gov/PressRoom/PressReleases/8074-19" rel="noreferrer">Read the CFTC record on Tower Research Capital</a>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-stream" aria-labelledby="related-governance-cases-title">
+            <h4 id="related-governance-cases-title">Related automated-system governance</h4>
+            <p class="case-stream-intro">The same audit logic extends to changing constraints, represented processes, and controls that must evolve with the risks they describe.</p>
+            <div class="case-study-grid">
+              <article class="case-study" data-searchable>
+                <p class="case-kicker">TradeZero / 2021 market volatility</p>
+                <h5>A changing constraint needs a recorded route and explanation.</h5>
+                <p>According to the SEC's 2022 enforcement record, a clearing broker instructed TradeZero not to allow customer purchases of three meme stocks on January 28, 2021; TradeZero halted purchases for about ten minutes, then made misleading public statements about the restriction.</p>
+                <div class="case-read">
+                  <p><strong>Audit question:</strong> When a decision-time constraint changes, is the route and its explanation recorded?</p>
+                  <p><strong>FinAuth-Audit lens:</strong> Keep execute, reduce, review, and abstain distinct, with point-in-time conditions and provenance visible for later inspection.</p>
+                </div>
+                <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-88" rel="noreferrer">Read the SEC record on TradeZero</a>
+              </article>
+              <article class="case-study" data-searchable>
+                <p class="case-kicker">Wahed Invest / automated advice</p>
+                <h5>A represented process needs an evidence trail over time.</h5>
+                <p>According to the SEC's 2022 enforcement record, Wahed Invest promised periodic account rebalancing but did not do so, and had not adopted and implemented written policies for ongoing Shariah-compliance assurance.</p>
+                <div class="case-read">
+                  <p><strong>Audit question:</strong> Does an automated process remain aligned with its represented policy as conditions and product paths change?</p>
+                  <p><strong>FinAuth-Audit lens:</strong> Check source and process integrity over a frozen protocol; this is not a legal, fiduciary, or religious-compliance finding.</p>
+                </div>
+                <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-24" rel="noreferrer">Read the SEC record on Wahed Invest</a>
+              </article>
+              <article class="case-study" data-searchable>
+                <p class="case-kicker">Identity-theft programs / evolving risk</p>
+                <h5>Policy controls must keep pace with the risks they describe.</h5>
+                <p>According to separate SEC enforcement records, the identity-theft prevention programs of JPMorgan, UBS, and TradeStation lacked reasonable procedures to identify relevant red flags, respond appropriately, and update programs as customer risks changed.</p>
+                <div class="case-read">
+                  <p><strong>Audit question:</strong> Does a rule have an evidence and update trail as new risks appear?</p>
+                  <p><strong>FinAuth-Audit lens:</strong> Preserve failure, review, abstain, and source-lineage records across revisions; the benchmark does not perform identity verification.</p>
+                </div>
+                <a class="case-source" href="https://www.sec.gov/newsroom/press-releases/2022-131" rel="noreferrer">Read the SEC records on identity-theft programs</a>
+              </article>
+            </div>
+          </section>
         </section>
 
         <section id="application-outlook" class="application-outlook" aria-labelledby="application-outlook-title">
