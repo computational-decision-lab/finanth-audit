@@ -5,8 +5,8 @@ financial agent's proposed action has sufficient evidence and legitimate
 authority to be executed. It evaluates execution rules, not forecasting
 models or trading strategies.
 
-This checkout contains the public v0.6.0 KDD submission artifact: source code,
-documentation, the historical paper, aggregate results, and public release
+This checkout contains the public v0.6.0 research artifact: source code,
+documentation, the research paper, aggregate results, and public release
 tools. The [v2 roadmap](docs/v2_roadmap.md) is prospective design work. No v2
 experiment, practitioner annotation study, or independently held-out
 evaluation has been completed.
@@ -214,8 +214,8 @@ their own terms.
 Code is licensed under Apache-2.0 (LICENSE-CODE). LICENSE-DATA specifies
 CC BY 4.0 for the author-generated data covered by that notice and preserves
 upstream terms. Neither notice grants access to omitted data or overrides
-source-provider restrictions. The preserved submission PDF contains the
-repository URL used for that submission; the current repository URL is
+source-provider restrictions. The paper retains the repository URL used for
+the original research artifact; the current repository URL is
 https://github.com/computational-decision-lab/finanth-audit.
 
 ## Quality and Release Controls

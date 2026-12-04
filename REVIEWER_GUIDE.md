@@ -38,7 +38,7 @@ make release
 Expected public gates for v0.6.0:
 
 - strict paper verification: 111/111;
-- public release tests: 7/7;
+- public release tests: 12/12;
 - aggregate v0.6 verification: 771/771 internally, summarized as 8/8;
 - clean-room release verification: pass.
 

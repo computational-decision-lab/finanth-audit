@@ -4,7 +4,7 @@ import unittest
 
 PUBLIC_ROOT = Path(__file__).resolve().parents[1]
 SITE_ROOT = PUBLIC_ROOT / "site"
-FORBIDDEN_TEXT = ("finauth_kdd_private", "real_agent_v06_hidden", "/opt/projects")
+FORBIDDEN_TEXT = ("real_agent_v06_hidden", "/opt/projects")
 
 
 class PublishBoundaryTests(unittest.TestCase):
@@ -15,6 +15,7 @@ class PublishBoundaryTests(unittest.TestCase):
             if path.suffix not in {".html", ".css", ".js", ".md"}:
                 continue
             content = path.read_text(encoding="utf-8")
+            self.assertNotRegex(content, r"finauth_[a-z0-9_]*private", str(path))
             for forbidden in FORBIDDEN_TEXT:
                 self.assertNotIn(forbidden, content, path)
 

@@ -38,7 +38,7 @@ def test_public_release_identity_and_core_outputs() -> None:
     paper_pdf = ROOT / "paper" / "FinAuth-Audit.pdf"
     assert paper_pdf.stat().st_size > 100_000
     assert _sha256(paper_pdf) == (
-        "6372c75ffbef4e808332e425df9e3b6bab16f8baac226c9cef3b742907ae486e"
+        "92edf03e789f2d385c19a0ae6ad28f9e6b0dcc9f9c389e7ff193831d53b9cc9a"
     )
     author_metadata = (ROOT / "paper" / "author_metadata.tex").read_text(
         encoding="utf-8"
@@ -153,11 +153,11 @@ def test_reviewer_tree_excludes_internal_workspace_files() -> None:
         "FINAL_STATUS_REPORT.md",
         "paper/main_internal.tex",
         "docs/submission_handoff.md",
-        "docs/aaai_kdd_overlap_ledger.md",
         "docs/current_artifact_audit.md",
         "docs/risk_register.md",
     ):
         assert not (ROOT / relative).exists(), relative
+    assert not list((ROOT / "docs").glob("*overlap_ledger.md"))
     assert (ROOT / "REVIEWER_GUIDE.md").is_file()
     assert (ROOT / "ARTIFACT_CARD.md").is_file()
     public_verifier = ROOT / "verify_artifact.py"

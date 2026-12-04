@@ -1,7 +1,7 @@
 # FinAuth-Audit Artifact Card
 
 - Release version: **0.6.0**
-- Venue target: KDD 2027 Datasets and Benchmarks Track
+- Scope: financial-agent authorization research benchmark
 - Artifact identity: benchmark, evaluation protocol, and public release tooling
 - Paper: `paper/FinAuth-Audit.pdf`
 
@@ -20,10 +20,10 @@ structural `N/A` outcomes.
 
 ## Public Verification
 
-- Combined PDF: 20 pages, single-blind, main 1--8, references 9, supplement
+- Combined PDF: 20 pages, main 1--8, references 9, supplement
   10--20.
 - Strict paper verifier: 111/111.
-- Public release tests: 7/7.
+- Public release tests: 12/12.
 - v0.6 aggregate report: 771/771 internal checks and 8/8 public summary checks.
 - Release construction: allowlist-only, deterministic metadata, clean-room
   installation and import verification.

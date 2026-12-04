@@ -11,7 +11,7 @@ Run commands from the repository root after creating the local virtual environme
 
 ## Paper package
 
-Compile the combined single-blind review PDF and build the page-faithful HTML
+Compile the combined research PDF and build the page-faithful HTML
 bundle. The checked-in tables and figures are hash-verified release outputs:
 
 ```bash
@@ -44,7 +44,7 @@ generators or freeze scripts requires those additional inputs; they are not
 part of the documented public verification path. This package cannot prove
 independent custody or historical non-inspection of the held-out outcomes.
 
-The paper verifier checks the preserved PDF and generated outputs. Its strict
+The paper verifier checks the current PDF and generated outputs. Its strict
 build checks require LaTeX/bibliography build logs and Poppler tools. A fresh
 Git checkout does not include those ignored logs; rebuild the paper first if
 running that verifier. Paper compilation additionally requires latexmk, a

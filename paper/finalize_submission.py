@@ -13,17 +13,13 @@ from pathlib import Path
 
 PAPER_DIR = Path(__file__).resolve().parent
 ROOT = PAPER_DIR.parent
-REPO = ROOT.parent
 CANONICAL_METADATA = PAPER_DIR / "author_metadata.tex"
 CANONICAL_PDF = PAPER_DIR / "FinAuth-Audit.pdf"
 STRICT_REPORT = ROOT / "results" / "verification" / "paper_verification_strict.json"
 
 
 def default_output_path() -> Path:
-    workspace_output = REPO / "paper" / "kdd" / "FinAuth-Audit-KDD.pdf"
-    if ROOT.name == "finauth_audit" and workspace_output.parent.is_dir():
-        return workspace_output
-    return ROOT / "dist" / "FinAuth-Audit-KDD.pdf"
+    return ROOT / "dist" / "FinAuth-Audit.pdf"
 
 
 def submission_paper_target() -> str:
@@ -146,9 +142,9 @@ def validate_author_metadata(path: Path) -> dict[str, object]:
         if class_match
         else set()
     )
-    if not {"sigconf", "review", "screen"}.issubset(class_options):
+    if not {"sigconf", "nonacm", "screen"}.issubset(class_options):
         raise MetadataValidationError(
-            "main.tex must use KDD single-blind review mode with visible links"
+            "main.tex must use a venue-neutral manuscript format with visible links"
         )
     if "anonymous" in class_options:
         raise MetadataValidationError("main.tex must not enable anonymous review mode")
@@ -277,7 +273,7 @@ def finalize_submission(*, metadata_path: Path, output_pdf: Path) -> dict[str, o
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate real author metadata and build the strict KDD submission PDF."
+        description="Validate real author metadata and build the verified research manuscript PDF."
     )
     parser.add_argument(
         "--author-metadata",
@@ -294,7 +290,7 @@ def main() -> int:
     parser.add_argument(
         "--check-only",
         action="store_true",
-        help="Validate metadata and KDD source mode without compiling.",
+        help="Validate author metadata and manuscript source mode without compiling.",
     )
     args = parser.parse_args()
     try:

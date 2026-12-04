@@ -28,7 +28,7 @@ jobs:
             echo "Refusing to publish key or hidden files."
             exit 1
           fi
-          if grep -R -n -E 'finauth_kdd_private|real_agent_v06_hidden|/opt/projects' site; then
+          if grep -R -n -E 'finauth_[a-z0-9_]*private|real_agent_v06_hidden|/opt/projects' site; then
             echo "Refusing to publish private workspace references."
             exit 1
           fi

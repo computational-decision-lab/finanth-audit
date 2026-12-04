@@ -12,7 +12,6 @@ from pathlib import Path
 
 PAPER_DIR = Path(__file__).resolve().parent
 ROOT = PAPER_DIR.parent
-WORKSPACE = ROOT.parent
 PDF_PATH = PAPER_DIR / "FinAuth-Audit.pdf"
 HTML_DIR = PAPER_DIR / "html"
 HTML_PATH = HTML_DIR / "FinAuth-Audit.html"
@@ -27,10 +26,7 @@ def sha256(path: Path) -> str:
 
 
 def submission_output_path() -> Path:
-    workspace_output = WORKSPACE / "paper" / "kdd" / "FinAuth-Audit-KDD.pdf"
-    if ROOT.name == "finauth_audit" and workspace_output.parent.is_dir():
-        return workspace_output
-    return ROOT / "dist" / "FinAuth-Audit-KDD.pdf"
+    return ROOT / "dist" / "FinAuth-Audit.pdf"
 
 
 def command_output(command: list[str]) -> str:
@@ -149,8 +145,8 @@ def verify_paper(
             / "rank_transfer_zero_shot.json"
         ).read_text(encoding="utf-8")
     )
-    single_blind_source = (
-        "\\documentclass[sigconf,review,screen]{acmart}" in main
+    named_author_source = (
+        "\\documentclass[sigconf,nonacm,screen]{acmart}" in main
         and "anonymous" not in main.partition("\\documentclass")[2].partition("}")[0]
         and "\\input{author_metadata}" in main
     )
@@ -167,13 +163,13 @@ def verify_paper(
     )
     add_check(
         checks,
-        "KDD single-blind source mode",
-        single_blind_source,
-        "main.tex uses sigconf,review,screen and inputs author_metadata.tex",
+        "venue-neutral manuscript source mode",
+        named_author_source,
+        "main.tex uses sigconf,nonacm,screen and inputs author_metadata.tex",
     )
     add_check(
         checks,
-        "single-blind author metadata",
+        "named-author metadata",
         metadata_shape and (allow_placeholder_authors or not present_placeholders),
         (
             f"placeholder_waiver={allow_placeholder_authors} "
@@ -214,17 +210,19 @@ def verify_paper(
 
     add_check(
         checks,
-        "KDD 2027 conference metadata",
-        all(
-            token in main
+        "venue-neutral manuscript metadata",
+        "\\documentclass[sigconf,nonacm,screen]{acmart}" in main
+        and "printacmref=false" in main
+        and all(
+            token not in main
             for token in (
-                "KDD '27",
-                "August 1--5, 2027",
-                "San Jose, CA, USA",
-                "\\documentclass[sigconf,review,screen]{acmart}",
+                "\\acmConference",
+                "\\acmBooktitle",
+                "\\acmYear",
+                "\\copyrightyear",
             )
         ),
-        "single-blind screen review-mode acmart; KDD 2027 dates and location",
+        "non-ACM manuscript with no conference, proceedings, or copyright-year claim",
     )
     add_check(
         checks,
@@ -379,9 +377,9 @@ def verify_paper(
         "displayed author policy",
         displayed_authors_ok,
         (
-            "internal anonymous wrapper or single-blind author page allowed"
+            "internal anonymous wrapper or named-author manuscript allowed"
             if allow_placeholder_authors
-            else f"single-blind authors expected={author_names}"
+            else f"manuscript authors expected={author_names}"
         ),
     )
     submission_pdf = submission_output_path()
@@ -418,24 +416,32 @@ def verify_paper(
         submission_output_safe,
         submission_detail,
     )
+    reference_pages = [
+        page for page, text in page_text.items() if "REFERENCES" in text
+    ]
+    supplement_pages = [
+        page for page, text in page_text.items() if "ARTIFACT AND REPRODUCTION" in text
+    ]
+    references_start = min(reference_pages, default=0)
+    supplement_start = min(supplement_pages, default=0)
     add_check(
         checks,
-        "eight-page main-paper boundary",
-        any("CONCLUSION" in page_text.get(page, "") for page in range(1, 9))
-        and "REFERENCES" not in page_text.get(8, "")
-        and "REFERENCES" in page_text.get(9, "")
+        "main-paper and references boundary",
+        references_start > 1
+        and any("CONCLUSION" in page_text[page] for page in range(1, references_start))
         and "WebArena: A Realistic Web Environment for Building Autonomous Agents"
-        in re.sub(r"\s+", " ", page_text.get(9, "")),
-        (
-            "conclusion is within the first eight pages; references start on "
-            "page 9 and include the final cited work"
+        in re.sub(
+            r"\s+",
+            " ",
+            " ".join(page_text[page] for page in range(references_start, supplement_start)),
         ),
+        f"main text precedes references on page {references_start}; final cited work retained",
     )
     add_check(
         checks,
         "supplement starts after references",
-        "ARTIFACT AND REPRODUCTION" in page_text.get(10, ""),
-        "supplement marker expected on page 10",
+        supplement_start > references_start > 1,
+        f"references start on page {references_start}; supplement starts on page {supplement_start}",
     )
     blank_pages = [page for page, text in page_text.items() if len(text.strip()) < 40]
     add_check(checks, "no blank PDF pages", not blank_pages, f"blank_pages={blank_pages}")
@@ -529,7 +535,7 @@ def verify_paper(
     bibliography_safe = (
         "\\balance" not in main
         and "\\nobalance" not in main
-        and "\\documentclass[sigconf,review,screen]{acmart}" in main
+        and "\\documentclass[sigconf,nonacm,screen]{acmart}" in main
         and all(
             f"{setting}=FinAuthLinkBlue" in main
             for setting in ("linkcolor", "citecolor", "urlcolor", "filecolor")

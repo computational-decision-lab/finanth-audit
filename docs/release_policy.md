@@ -49,15 +49,16 @@ metadata, gzip timestamp, and byte-for-byte archive reconstruction.
 It also checks release-level claim consistency so that path and hash integrity
 cannot mask stale scientific conclusions.
 
-Maintenance updates can change public tooling and archive hashes while the
-historical v0.6 PDF, pinned result hashes and scientific conclusions remain
-fixed. Preserve the original distribution separately; do not overwrite a
+Maintenance updates can change public tooling, manuscript presentation and
+archive hashes while pinned result hashes and scientific conclusions remain
+fixed. The public manuscript uses venue-neutral metadata; its regenerated PDF
+and HTML have new hashes. Preserve the original distribution separately; do not overwrite a
 previous GitHub Release asset with a rebuilt archive.
 
 The public artifact includes `paper/finalize_submission.py` and
 `REVIEWER_GUIDE.md`. The finalizer accepts only the canonical author
 metadata file for compilation, fails before LaTeX while placeholders remain,
-and requires the strict paper verifier before publishing a submission PDF.
+and requires the strict paper verifier before publishing the research PDF.
 
 The release archive is a reproducible research artifact. It is not investment
 advice, a deployment approval, or permission to redistribute upstream data.

@@ -58,8 +58,8 @@ class ReviewerSiteContractTests(unittest.TestCase):
 
     def test_page_excludes_private_workspace_references(self) -> None:
         site_text = "\n".join((self.html, self.css, self.js))
+        self.assertNotRegex(site_text, r"finauth_[a-z0-9_]*private")
         for forbidden in (
-            "finauth_kdd_private",
             "real_agent_v06_hidden",
             "/opt/projects",
             "private logs",
