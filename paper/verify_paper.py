@@ -250,7 +250,7 @@ def verify_paper(
         in v06_public_checks.get("community-hidden split remains sealed", {}).get(
             "detail", ""
         ),
-        "public aggregate verification proves the completed registry and sealed hidden split",
+        "historical public attestation records a completed registry and sealed hidden split; custody is not independently reverified",
     )
     add_check(
         checks,

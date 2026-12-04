@@ -1,7 +1,11 @@
 # FinAuth-Audit
 
-Validity-aware benchmarking of financial-agent authorization for the KDD 2027
-Datasets and Benchmarks Track.
+Validity-aware benchmarking of financial-agent authorization.
+
+This repository contains the historical v0.6.0 KDD submission artifact:
+evaluation code, aggregate results, the paper, and public verification tools.
+The [v2 research roadmap](docs/v2_roadmap.md) is a prospective design; no v2
+experiments or practitioner validation have been completed.
 
 FinAuth-Audit evaluates execution rules, not predictors or trading models. Its
 central question is whether an apparently low authorization-risk number remains
@@ -63,8 +67,13 @@ make release
 ```
 
 `make release` creates a deterministic allowlist archive and runs the public
-clean-room verifier. The versioned GitHub Release also provides the strict PDF,
-checksums, build manifest, archive, and verification report.
+clean-room verifier. The historical submission PDF and reported aggregate
+results remain unchanged. Rebuilt archives include the current public tooling;
+their archive checksums can differ from the original v0.6.0 distribution.
+
+Use Python 3.10 or later. The test extra installs the build tools needed for
+the clean-room installation check. Verification checks the public package and
+its pinned results; the historical 771 internal checks remain an attestation.
 
 ## Rebuild the Paper
 
@@ -79,12 +88,22 @@ not attempt to regenerate outputs that require those sealed inputs.
 
 ## Data Accessibility
 
-Headline controlled/provenance functionality and the public Binance
-order-book layer are reproducible without licensed market data. MES is an
-optional replication layer using Databento `GLBX.MDP3` continuous MES `bbo-1s`
-data. Entitled researchers can reconstruct it from
+This checkout distributes code, released aggregate metrics, and publication
+outputs. It does not contain row-level benchmark data, the original run
+configurations, complete split manifests, or private proposal/context caches.
+Checking the released results and rebuilding the paper are supported;
+reproducing the original experiments from raw inputs requires additional
+inputs and access arrangements. The generators and historical protocols
+document those requirements.
+
+MES is a licensed replication layer using Databento `GLBX.MDP3` continuous MES
+`bbo-1s` data. Entitled researchers can obtain the upstream data from
 <https://databento.com/datasets/GLBX.MDP3>; row-level records are not
 redistributed.
+
+The preserved submission PDF and its source contain the repository URL used
+at submission time. The current repository is
+<https://github.com/computational-decision-lab/finanth-audit>.
 
 ## Scope
 

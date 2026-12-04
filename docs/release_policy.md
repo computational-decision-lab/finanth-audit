@@ -1,10 +1,15 @@
 # Public Release Policy
 
-FinAuth-Audit publishes an allowlist-built v0.6 review artifact rather than copying
-the working directory. The release builder includes code, documentation, the
-combined paper, generated figures and tables, opened controlled/provenance
-paper-test rows, validation-only mechanism rows, public Binance feature rows,
-and aggregate result files.
+FinAuth-Audit publishes an allowlist-built v0.6 artifact rather than copying
+the working directory. The current public checkout includes code,
+documentation, the combined paper, generated figures and tables, the public
+site and its tests, and aggregate result files. It does not include row-level
+benchmark data, original run configs or complete split/field manifests.
+Allowlist entries for optional public data do not imply those files are
+present. Inspect the built RELEASE_MANIFEST.json for actual members.
+Repository-only workflow tests are excluded from the archive because GitHub
+workflow files are not part of the research release. The other site tests
+and their assets are included so the extracted package can run public-check.
 
 The builder rejects any member path containing a sealed or community-hidden
 surface, any `*_outcomes` file, licensed Databento row-level data, credentials,
@@ -29,19 +34,25 @@ a status report that promotes the old negative pilot correlation.
 Build and verify the archive with:
 
 ```bash
-make -C finauth_audit release
+make release
 ```
 
-The command regenerates the paper, runs internal paper verification and the
-frozen legacy and v0.6 verifiers, creates a byte-canonical deterministic
-`tar.gz`, extracts
-it into a temporary clean room, verifies every SHA-256 entry against
-`RELEASE_MANIFEST.json`, compiles all packaged Python files, scans packaged CSV
-split columns, and fails if a hidden or licensed row-level surface is present.
+The command runs public package/site tests, creates a byte-canonical
+deterministic `tar.gz`, extracts it into a temporary clean room, verifies every
+SHA-256 entry against `RELEASE_MANIFEST.json`, compiles packaged Python files,
+scans packaged CSV split columns, and fails if a hidden or licensed row-level
+surface is present. It does not regenerate the paper or rerun internal or
+one-time historical evaluators. Those internal checks remain recorded
+attestations in the public verification report.
 The verifier also checks pinned v0.6 member hashes, canonical member order, tar
 metadata, gzip timestamp, and byte-for-byte archive reconstruction.
 It also checks release-level claim consistency so that path and hash integrity
 cannot mask stale scientific conclusions.
+
+Maintenance updates can change public tooling and archive hashes while the
+historical v0.6 PDF, pinned result hashes and scientific conclusions remain
+fixed. Preserve the original distribution separately; do not overwrite a
+previous GitHub Release asset with a rebuilt archive.
 
 The public artifact includes `paper/finalize_submission.py` and
 `REVIEWER_GUIDE.md`. The finalizer accepts only the canonical author

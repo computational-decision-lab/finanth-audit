@@ -32,13 +32,23 @@ without redistributing licensed Databento rows or raw provider envelopes.
   --phase public --run-tests
 ```
 
-The strict artifact check verifies all earlier freezes plus the v0.6 actual-model
-source checksums, split isolation, proposal schemas, legal fields, frozen
-archive, one-time result registry, structural N/A semantics, generated figures
-and tables, and the test suite. It also verifies that a superseded working-tree
-file remains recoverable from its older content-addressed snapshot and is
-covered by the later frozen surface. The release builder adds a separate
-clean-room archive check.
+The public artifact verifier checks the released aggregate attestation.
+Its 771 internal checks are recorded historical checks, not rerun by this
+checkout. With the test option, it also runs the current public regression
+suite, including pinned aggregate hashes, payload restrictions and a
+clean-room package installation.
+
+Original run configs, complete split/field manifests, row-level inputs and
+internal evaluator test sources are not included. Running the historical
+generators or freeze scripts requires those additional inputs; they are not
+part of the documented public verification path. This package cannot prove
+independent custody or historical non-inspection of the held-out outcomes.
+
+The paper verifier checks the preserved PDF and generated outputs. Its strict
+build checks require LaTeX/bibliography build logs and Poppler tools. A fresh
+Git checkout does not include those ignored logs; rebuild the paper first if
+running that verifier. Paper compilation additionally requires latexmk, a
+TeX distribution with acmart, and BibTeX.
 
 Build and verify the allowlist release:
 
@@ -74,7 +84,8 @@ reported numeric result is entered manually into the manuscript.
 
 ## Runtime reference
 
-The one-time paper test took about 81 seconds and used about 550 MB peak
-resident memory on the development machine. On the current release checkout,
-the seven public regression tests complete in about eight seconds after
-installation; runtime varies by host.
+The historical one-time paper test took about 81 seconds and used about
+550 MB peak resident memory on its development machine. Public regression
+tests include metric semantics, package integrity, clean-room installation
+and site contracts. Their runtime depends on the host and build tooling;
+they do not rerun that historical paper test.

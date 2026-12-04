@@ -14,7 +14,13 @@ labels. A prior may come from a heuristic, forecast model, policy, language
 model, or evidence-only risk system. A rule emits `execute`, `reduce`, `review`,
 or `abstain`.
 
-## Released layers
+## Historical evaluated layers
+
+The sizes below describe the historical benchmark, not row-level files in
+this checkout. The public package contains code, aggregate result tables and
+publication outputs. Original run configs, complete split/field manifests,
+row-level data and private proposal caches are not distributed here. See the
+Reproducibility Guide for the public verification boundary.
 
 - Controlled utility layer: 200,000 rows and 50,000 clusters.
 - Controlled provenance layer: 200,000 rows and 50,000 clusters.

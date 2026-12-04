@@ -2,7 +2,7 @@ PYTHON ?= .venv/bin/python
 .PHONY: public-check paper html verify-paper submission-preflight submission-finalize release verify-release
 
 public-check:
-	$(PYTHON) -m compileall -q .
+	$(PYTHON) -m compileall -q __init__.py verify_artifact.py attacks baselines evaluation figures generators paper release release_tests site_tests
 	$(PYTHON) -m unittest discover -s site_tests -p 'test_*.py' -v
 	$(PYTHON) -m pytest -q release_tests
 

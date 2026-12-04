@@ -737,7 +737,9 @@ def _find_install_python() -> str:
     for candidate in candidates:
         if not candidate:
             continue
-        resolved = str(Path(candidate).resolve())
+        # Keep a venv's executable path: resolving its symlink selects the
+        # base interpreter and silently drops the active environment's tools.
+        resolved = str(Path(candidate).absolute())
         if resolved in seen:
             continue
         seen.add(resolved)

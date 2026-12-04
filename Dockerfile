@@ -18,6 +18,8 @@ COPY requirements-lock.txt /tmp/requirements-lock.txt
 RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/requirements-lock.txt
 
 COPY . /workspace/finauth_audit
-WORKDIR /workspace
+WORKDIR /workspace/finauth_audit
 
-CMD ["python", "-m", "pytest", "-q", "finauth_audit/tests"]
+RUN python -m pip install --no-cache-dir ".[test]"
+
+CMD ["make", "public-check", "PYTHON=python"]

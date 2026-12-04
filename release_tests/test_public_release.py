@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import sys
+import tarfile
 from pathlib import Path
 
 import pytest
@@ -182,3 +185,26 @@ def test_extracted_release_rebuilds_and_verifies(tmp_path: Path) -> None:
     assert report["passed"] is True
     assert report["install_checked"] is True
     assert report["installed_package"] == "finauth_audit"
+    extracted = tmp_path / "source"
+    extracted.mkdir()
+    with tarfile.open(archive, "r:gz") as handle:
+        # verify_archive has already rejected unsafe paths, links and payloads.
+        # Write validated regular files explicitly for all supported Python 3.10+.
+        for member in handle.getmembers():
+            destination = extracted / member.name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            payload = handle.extractfile(member)
+            assert payload is not None, member.name
+            with payload:
+                destination.write_bytes(payload.read())
+    source = next(extracted.iterdir())
+    site_check = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "site_tests",
+         "-p", "test_*.py", "-v"],
+        cwd=source,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert site_check.returncode == 0, site_check.stdout + site_check.stderr
+    assert "Ran 0 tests" not in site_check.stderr
